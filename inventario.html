@@ -79,6 +79,25 @@
   .scanner button{ padding:13px 26px; font-size:16px; font-weight:800; border:none; border-radius:12px;
     background:var(--orange); color:#fff; cursor:pointer; }
   .empty{ text-align:center; color:var(--mut); font-size:14.5px; padding:18px 8px; line-height:1.55; }
+  /* ---------- etiquetas con código de barras ---------- */
+  .genbtn{ margin-top:8px; width:100%; padding:11px; font-size:14.5px; font-weight:700; border:1.5px dashed var(--orange);
+    border-radius:10px; background:#FFF7EF; color:#C75B00; cursor:pointer; }
+  .labelview{ display:none; position:fixed; inset:0; z-index:60; background:rgba(5,18,32,.97); color:#fff;
+    flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:18px; text-align:center; overflow:auto; }
+  .labelview.open{ display:flex; }
+  .labelview p{ font-size:15.5px; line-height:1.5; }
+  .stk{ background:#fff; color:#000; border-radius:6px; padding:8px 10px 6px; width:300px; max-width:92vw; text-align:center; }
+  .stk .stk-store{ font-size:10px; font-weight:800; letter-spacing:1.2px; color:#0B2A4A; }
+  .stk .stk-name{ font-size:13px; font-weight:700; line-height:1.25; margin:2px 0 4px; }
+  .stk svg{ width:100%; height:64px; display:block; }
+  .stk .stk-code{ font-size:14px; letter-spacing:2px; font-weight:700; }
+  .stk .stk-price{ font-size:13px; font-weight:800; color:#0B2A4A; }
+  .labelview select{ width:auto; font-size:16px; padding:10px; border-radius:10px; }
+  .labelview .lrow{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; align-items:center; }
+  .labelview button{ padding:13px 22px; font-size:16px; font-weight:800; border:none; border-radius:12px; cursor:pointer; }
+  .labelview .lprint{ background:var(--orange); color:#fff; }
+  .labelview .lclose{ background:#fff; color:var(--navy); }
+  #labelDoc{ display:none; }
   /* ---------- history ---------- */
   .hist{ border-bottom:1px solid var(--line); padding:8px 2px; font-size:13.5px; line-height:1.45; }
   .hist:last-child{ border-bottom:none; }
@@ -115,6 +134,13 @@
     #doc .r{ text-align:right; } #doc .c{ text-align:center; }
     #doc .d-foot{ margin-top:26px; border-top:2px solid #FF7A00; padding-top:10px; text-align:center; font-size:12.5px; color:#333; }
     #doc .d-foot b{ color:#0B2A4A; font-size:14px; }
+    body.plabels #doc{ display:none !important; }
+    body.plabels #labelDoc{ display:flex !important; flex-wrap:wrap; gap:2mm; }
+    #labelDoc .stk{ width:62mm; height:38mm; border:1px solid #ccc; border-radius:2mm; padding:2.5mm 3mm;
+      page-break-inside:avoid; overflow:hidden; }
+    #labelDoc .stk svg{ height:14mm; }
+    #labelDoc .stk .stk-name{ font-size:10.5px; }
+    #labelDoc .stk .stk-code{ font-size:11px; }
   }
 </style>
 </head>
@@ -143,6 +169,7 @@
     <input type="text" id="pName" placeholder="Ej.: Cable THW-90 12 AWG x 100 m" autocomplete="off">
     <label>Código de barras (opcional)</label>
     <input type="text" id="pCode" placeholder="Ej.: 7750250001234 — escríbelo o escanéalo luego con 📷" autocomplete="off">
+    <button class="genbtn" id="genCodeAdd" type="button">🎲 ¿El producto no trae código? Crea uno propio aquí</button>
     <div class="row2">
       <div>
         <label style="font-size:15px;">¿Cuántas unidades tienes ahora? (stock inicial) <span class="req">*</span></label>
@@ -204,6 +231,30 @@
   <video id="scanVideo" playsinline muted></video>
   <button id="scanCancel" type="button">✕ Cancelar</button>
 </div>
+
+<!-- ================= ETIQUETA (código de barras) ================= -->
+<div id="labelView" class="labelview">
+  <p><b>🏷️ Etiqueta del producto</b><br>Pégala en el producto: al escanearla, el inventario lo encuentra al instante.</p>
+  <div id="labelPreview"></div>
+  <div class="lrow">
+    <span>Copias:
+      <select id="labCopies">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="4" selected>4</option>
+        <option value="6">6</option>
+        <option value="8">8</option>
+        <option value="12">12</option>
+        <option value="24">24</option>
+      </select>
+    </span>
+  </div>
+  <div class="lrow">
+    <button class="lprint" id="labPrintBtn" type="button">🖨️ Imprimir etiquetas</button>
+    <button class="lclose" id="labCloseBtn" type="button">✕ Cerrar</button>
+  </div>
+</div>
+<div id="labelDoc"></div>
 
 <!-- ================= PRINT DOCUMENT ================= -->
 <div id="doc">
@@ -430,6 +481,7 @@ function prodHTML(p){
     '<input type="text" id="ed-name-' + p.id + '" value="' + esc(p.name) + '" autocomplete="off">' +
     '<label>Código de barras</label>' +
     '<input type="text" id="ed-code-' + p.id + '" value="' + esc(p.code || '') + '" placeholder="Sin código" autocomplete="off">' +
+    '<button class="genbtn" type="button" onclick="genCodeEdit(\'' + p.id + '\')">🎲 Crear código propio</button>' +
     '<label>Stock mínimo (aviso)</label>' +
     '<input type="number" id="ed-min-' + p.id + '" min="0" step="1" inputmode="numeric" value="' + p.min + '">' +
     '<button class="applybtn" type="button" onclick="saveEdit(\'' + p.id + '\')">💾 Guardar cambios</button></div>';
@@ -445,7 +497,8 @@ function prodHTML(p){
     '<button class="movbtn" type="button" onclick="toggleMov(\'' + p.id + '\')">↕ Movimiento (entrada / salida / conteo)</button>' +
     mov +
     '<button class="editbtn" type="button" onclick="toggleEdit(\'' + p.id + '\')">✏️ Editar (nombre, código, mínimo)</button>' +
-    edp + '</div>';
+    edp +
+    '<button class="editbtn" type="button" onclick="openLabel(\'' + p.id + '\')">🏷️ Etiqueta con código de barras</button></div>';
 }
 function matchesQ(p, q){
   if (!q) return true;
@@ -523,6 +576,7 @@ function buildDoc(){
 }
 function printList(){
   if (!data.products.length){ warn('Todavía no hay productos en el inventario.'); return; }
+  document.body.classList.remove('plabels');
   buildDoc();
   window.print();
 }
@@ -619,6 +673,120 @@ function startScan(){
     });
 }
 
+/* ================= códigos de barras propios (EAN-13) =================
+   Los productos importados a veces no traen código. Para uso interno de la
+   tienda se generan códigos EAN-13 con el prefijo 200 (rango reservado para
+   uso interno en tienda): la cámara y la pistola los leen igual que uno
+   de fábrica, y al escanear la etiqueta el inventario encuentra el producto. */
+var EAN_L = ['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+var EAN_G = ['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+var EAN_R = ['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+var EAN_PAR = ['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+function ean13Check(d12){
+  var s = 0;
+  for (var i = 0; i < 12; i++) s += (d12.charCodeAt(i) - 48) * (i % 2 === 0 ? 1 : 3);
+  return String((10 - (s % 10)) % 10);
+}
+function ean13Valid(code){
+  return /^\d{13}$/.test(code) && ean13Check(code.slice(0, 12)) === code.charAt(12);
+}
+function ean13Pattern(code){
+  var par = EAN_PAR[code.charCodeAt(0) - 48], out = '101', i, d;
+  for (i = 1; i <= 6; i++){
+    d = code.charCodeAt(i) - 48;
+    out += (par.charAt(i - 1) === 'L' ? EAN_L[d] : EAN_G[d]);
+  }
+  out += '01010';
+  for (i = 7; i <= 12; i++) out += EAN_R[code.charCodeAt(i) - 48];
+  return out + '101';
+}
+function ean13SVG(code){
+  var bits = ean13Pattern(code), rects = '';
+  for (var i = 0; i < bits.length; i++){
+    if (bits.charAt(i) !== '1') continue;
+    var guard = (i < 3 || (i >= 45 && i < 50) || i >= 92);
+    rects += '<rect x="' + i + '" y="0" width="1" height="' + (guard ? 44 : 38) + '" fill="#000"/>';
+  }
+  return '<svg viewBox="0 0 95 44" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' + rects + '</svg>';
+}
+function codeDisplay(code){
+  return code.charAt(0) + ' ' + code.slice(1, 7) + ' ' + code.slice(7, 13);
+}
+function nextInternalCode(){
+  var max = 0, i, m;
+  for (i = 0; i < data.products.length; i++){
+    m = /^200(\d{9})\d$/.exec((data.products[i].code || '').trim());
+    if (m){ var n = parseInt(m[1], 10); if (n > max) max = n; }
+  }
+  var base = '200' + ('000000000' + (max + 1)).slice(-9);
+  return base + ean13Check(base);
+}
+/* El código que va en la etiqueta de un producto: el suyo si ya es un
+   EAN-13 válido; si escribió 12 dígitos, se completa el dígito verificador;
+   si no tiene (o tiene un texto que no sirve de código), se crea uno propio
+   y queda guardado como su código, para que al escanear la etiqueta el
+   inventario lo encuentre. */
+function stickerCode(p){
+  var raw = (p.code || '').trim();
+  var digits = raw.replace(/\D/g, '');
+  if (/^\d+$/.test(raw) && digits.length === 13 && ean13Valid(digits)) return digits;
+  if (/^\d+$/.test(raw) && digits.length === 12){
+    var full = digits + ean13Check(digits);
+    if (p.code !== full){ p.code = full; save(); }
+    return full;
+  }
+  if (raw !== ''){
+    var ok = true;
+    try { ok = confirm('«' + p.name + '» tiene escrito el código «' + raw + '», que no sirve como código de barras. ¿Crear un código propio y reemplazarlo?'); } catch (e) {}
+    if (!ok) return null;
+  }
+  var gen = nextInternalCode();
+  p.code = gen;
+  save();
+  return gen;
+}
+function stickerHTML(p, code){
+  return '<div class="stk"><div class="stk-store">ALEQUI ELECTRIC</div>' +
+    '<div class="stk-name">' + esc(p.name) + '</div>' +
+    ean13SVG(code) +
+    '<div class="stk-code">' + esc(codeDisplay(code)) + '</div>' +
+    (p.price > 0 ? '<div class="stk-price">' + fmt(p.price) + '</div>' : '') + '</div>';
+}
+var labelPid = null;
+function openLabel(id){
+  var p = findProd(id);
+  if (!p) return;
+  var code = stickerCode(p);
+  if (!code) return;
+  labelPid = id;
+  $('labelPreview').innerHTML = stickerHTML(p, code);
+  $('labelView').className = 'labelview open';
+  renderList();
+}
+function closeLabel(){
+  $('labelView').className = 'labelview';
+  labelPid = null;
+}
+function printLabels(){
+  var p = labelPid ? findProd(labelPid) : null;
+  if (!p) return;
+  var code = stickerCode(p);
+  if (!code) return;
+  var n = Math.max(1, pint($('labCopies').value) || 1);
+  var html = '';
+  for (var i = 0; i < n; i++) html += stickerHTML(p, code);
+  $('labelDoc').innerHTML = html;
+  document.body.classList.add('plabels');
+  window.print();
+}
+function genCodeAdd(){
+  $('pCode').value = nextInternalCode();
+}
+function genCodeEdit(id){
+  var inp = $('ed-code-' + id);
+  if (inp) inp.value = nextInternalCode();
+}
+
 /* ================= init ================= */
 load();
 renderAll();
@@ -628,7 +796,15 @@ $('waBtn').addEventListener('click', shareWA);
 $('printBtn').addEventListener('click', printList);
 $('scanBtn').addEventListener('click', startScan);
 $('scanCancel').addEventListener('click', stopScan);
-window.addEventListener('beforeprint', buildDoc);
+$('genCodeAdd').addEventListener('click', genCodeAdd);
+$('labPrintBtn').addEventListener('click', printLabels);
+$('labCloseBtn').addEventListener('click', closeLabel);
+window.addEventListener('beforeprint', function(){
+  if (!document.body.classList.contains('plabels')) buildDoc();
+});
+window.addEventListener('afterprint', function(){
+  document.body.classList.remove('plabels');
+});
 </script>
 </body>
 </html>
