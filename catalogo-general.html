@@ -29,46 +29,46 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,Helvetica,sans-serif}
   body{background:#eef0f4;color:#1c2333}
-  header{background:#0a1740;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.25)}
-  .mark{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#ff7a00,#ffb02e);display:flex;align-items:center;justify-content:center;font-size:30px}
+  header{background:#0a0a0a;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+  .mark{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#9a7209,#ffb02e);display:flex;align-items:center;justify-content:center;font-size:30px}
   header h1{font-size:21px;letter-spacing:.4px}
-  header h1 span{color:#ff8c1a}
+  header h1 span{color:#b8860b}
   header .sub{font-size:12.5px;color:#c6cdf5}
   .lang{margin-left:auto;display:flex;gap:6px}
   .lang button{border:1px solid rgba(255,122,0,.65);background:transparent;color:#fff;padding:2px 8px;border-radius:12px;cursor:pointer;font-weight:600;font-size:10.5px;opacity:.85}
-  .lang button.on{background:#ff7a00}
-  .hero{background:linear-gradient(115deg,#0a1740 0%,#12256e 55%,#ff7a00 130%);color:#fff;padding:38px 18px 30px;text-align:center}
+  .lang button.on{background:#9a7209}
+  .hero{background:linear-gradient(115deg,#0a0a0a 0%,#12256e 55%,#9a7209 130%);color:#fff;padding:38px 18px 30px;text-align:center}
   .hero h2{font-size:29px;margin-bottom:10px}
   .hero p{font-size:15.5px;opacity:.92;max-width:640px;margin:0 auto}
   .trust{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
   .trust span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);padding:7px 13px;border-radius:20px;font-size:13px}
   .cats{position:sticky;top:76px;z-index:20;background:#eef0f4;padding:12px 10px 4px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-  .cats button{border:2px solid #0a1740;background:#fff;color:#0a1740;padding:8px 16px;border-radius:22px;cursor:pointer;font-weight:700;font-size:13.5px}
-  .cats button.on{background:#0a1740;color:#fff}
+  .cats button{border:2px solid #0a0a0a;background:#fff;color:#0a0a0a;padding:8px 16px;border-radius:22px;cursor:pointer;font-weight:700;font-size:13.5px}
+  .cats button.on{background:#0a0a0a;color:#fff}
   .grid{max-width:1180px;margin:14px auto 24px;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
   .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(10,23,64,.10);display:flex;flex-direction:column;transition:transform .15s}
   .card:hover{transform:translateY(-3px)}
   .thumb{position:relative}
   .thumb img{width:100%;height:205px;object-fit:contain;display:block;padding:6px}
-  .badge{position:absolute;top:10px;left:10px;background:#0a1740;color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;letter-spacing:.5px}
+  .badge{position:absolute;top:10px;left:10px;background:#0a0a0a;color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;letter-spacing:.5px}
   .card .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .card h3{font-size:15.5px;color:#0a1740}
+  .card h3{font-size:15.5px;color:#0a0a0a}
   .card p{font-size:12.8px;color:#5a6274;line-height:1.5;flex:1}
-  .price{font-size:20px;font-weight:800;color:#ff7a00}
+  .price{font-size:20px;font-weight:800;color:#9a7209}
   .price small{font-size:11px;color:#8a90a3;font-weight:600}
   .wa{background:#25d366;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:11px;border-radius:10px;font-size:14px}
   .wa:hover{background:#1eb856}
   .about{background:#fff;padding:30px 18px}
   .about .in{max-width:900px;margin:auto;text-align:center}
-  .about h3{color:#0a1740;font-size:21px;margin-bottom:10px}
+  .about h3{color:#0a0a0a;font-size:21px;margin-bottom:10px}
   .about p{color:#4c5468;font-size:14.5px;line-height:1.65}
   .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:1000px;margin:20px auto 0}
   .feat{background:#f4f6fb;border-radius:12px;padding:16px}
-  .feat b{display:block;color:#0a1740;margin-bottom:5px;font-size:14.5px}
+  .feat b{display:block;color:#0a0a0a;margin-bottom:5px;font-size:14.5px}
   .feat span{font-size:13px;color:#5a6274;line-height:1.5;display:block}
-  footer{background:#0a1740;color:#dfe4ff;padding:28px 18px}
+  footer{background:#0a0a0a;color:#dfe4ff;padding:28px 18px}
   footer .cols{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-  footer h4{color:#ff8c1a;margin-bottom:8px;font-size:15px}
+  footer h4{color:#b8860b;margin-bottom:8px;font-size:15px}
   footer p,footer a{font-size:13.5px;line-height:1.65;color:#dfe4ff;text-decoration:none}
   .copy{text-align:center;font-size:12px;color:#8f97c4;margin-top:20px}
   .floatwa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35);z-index:40}
@@ -80,15 +80,15 @@
   .pv{left:8px}.nx{right:8px}
   .dots{position:absolute;bottom:8px;left:0;right:0;text-align:center}
   .dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c9cede;margin:0 3px}
-  .dots i.on{background:#ff7a00}
+  .dots i.on{background:#9a7209}
 
 /* responsive grid + side menu (19 Nov) */
 @media (max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px;padding:0 10px}.thumb img{height:150px}.card{font-size:13px}}
 body{padding-bottom:92px}
-#menuBtn{position:fixed;top:12px;right:12px;z-index:10001;background:#0b2a4a;border:2px solid #f97316;border-radius:10px;width:46px;height:42px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+#menuBtn{position:fixed;top:12px;right:12px;z-index:10001;background:#262019;border:2px solid #9a7209;border-radius:10px;width:46px;height:42px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 #menuBtn i{display:block;width:22px;height:3px;background:#fff;border-radius:2px}
-#sideMenu{position:fixed;top:0;right:-290px;width:280px;max-width:84vw;height:100%;background:#0b2a4a;z-index:10002;transition:right .28s ease;padding:20px 16px;box-shadow:-6px 0 22px rgba(0,0,0,.4);overflow:auto}
+#sideMenu{position:fixed;top:0;right:-290px;width:280px;max-width:84vw;height:100%;background:#262019;z-index:10002;transition:right .28s ease;padding:20px 16px;box-shadow:-6px 0 22px rgba(0,0,0,.4);overflow:auto}
 #sideMenu.open{right:0}
 #sideMenu a{display:block;color:#fff;text-decoration:none;font-weight:700;font-size:16.5px;padding:13px 10px;border-bottom:1px solid rgba(255,255,255,.14)}
 #sideMenu a.live{color:#fda4af}
@@ -99,10 +99,10 @@ body{padding-bottom:92px}
 /* cotizacion form (23 Nov) */
 #cotizacion label{display:block;color:#fff;font-size:13.5px;font-weight:700;margin:0 0 6px}
 #cotizacion input,#cotizacion textarea{width:100%;padding:11px 12px;border:2px solid #d5dbec;border-radius:10px;font-size:15px;background:#fff;color:#1c2333;font-family:inherit}
-#cotizacion input:focus,#cotizacion textarea:focus{outline:none;border-color:#ff7a00}
+#cotizacion input:focus,#cotizacion textarea:focus{outline:none;border-color:#9a7209}
 .cot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 @media (max-width:640px){.cot-grid{grid-template-columns:1fr}}
-#cotSend{background:#ff7a00;color:#fff;border:0;font-weight:800;font-size:16px;padding:13px 26px;border-radius:10px;cursor:pointer;width:100%;margin-top:12px}
+#cotSend{background:#9a7209;color:#fff;border:0;font-weight:800;font-size:16px;padding:13px 26px;border-radius:10px;cursor:pointer;width:100%;margin-top:12px}
 #cotSend:hover{background:#e56e00}
 #cotSend:disabled{opacity:.6;cursor:wait}
 </style>
@@ -5215,7 +5215,7 @@ body{padding-bottom:92px}
 </main>
 
 <section id="cotizacion" style="max-width:1100px;margin:26px auto;padding:0 14px">
-  <div style="background:#0b2a4a;border-radius:16px;padding:24px 20px;box-shadow:0 4px 18px rgba(11,42,74,.25)">
+  <div style="background:#262019;border-radius:16px;padding:24px 20px;box-shadow:0 4px 18px rgba(11,42,74,.25)">
     <h3 style="color:#fff;font-size:22px;margin-bottom:6px" data-es="📝 Solicita tu cotización" data-en="📝 Request a quote">📝 Solicita tu cotización</h3>
     <p style="color:#c6cdf5;font-size:14px;line-height:1.55;margin-bottom:16px" data-es="Déjanos tus datos y los productos que necesitas. Te responderemos con precios y stock lo antes posible." data-en="Leave us your details and the products you need. We will reply with prices and stock as soon as possible.">Déjanos tus datos y los productos que necesitas. Te responderemos con precios y stock lo antes posible.</p>
     <form id="cotForm">
@@ -5322,11 +5322,11 @@ body{padding-bottom:92px}
   </div>
 </section>
 <section style="max-width:1100px;margin:26px auto;padding:0 14px">
-<div style="background:#0b2a4a;color:#fff;border-radius:14px;padding:18px;text-align:center">
+<div style="background:#262019;color:#fff;border-radius:14px;padding:18px;text-align:center">
 <div style="font-weight:800;font-size:17px" data-es="Comparte nuestra tienda con tus contactos" data-en="Share our store with your contacts">Comparte nuestra tienda con tus contactos</div>
 <div style="margin:10px 0;font-size:15px"><a href="https://alequielectric.store/" style="color:#7dd3fc;font-weight:700;text-decoration:none">alequielectric.store</a></div>
 <a href="https://wa.me/?text=Te%20comparto%20la%20tienda%20Ricardo%20Fern%C3%A1ndez%20Electric%3A%20https%3A%2F%2Falequielectric.store%2F" style="display:inline-block;background:#22c55e;color:#fff;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none" data-es="Compartir por WhatsApp" data-en="Share on WhatsApp">Compartir por WhatsApp</a>
-<div style="margin-top:10px"><a href="https://alequielectric.store/AlequiTienda.apk" style="display:inline-block;background:#f97316;color:#fff;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none" data-es="📱 Descarga nuestra app" data-en="📱 Download our app">📱 Descarga nuestra app</a></div>
+<div style="margin-top:10px"><a href="https://alequielectric.store/AlequiTienda.apk" style="display:inline-block;background:#9a7209;color:#fff;font-weight:700;padding:11px 20px;border-radius:10px;text-decoration:none" data-es="📱 Descarga nuestra app" data-en="📱 Download our app">📱 Descarga nuestra app</a></div>
 </div>
 </section>
 <footer>
@@ -5335,7 +5335,7 @@ body{padding-bottom:92px}
       <h4 data-es="Contacto" data-en="Contact">Contacto</h4>
       <p>WhatsApp: <a href="https://wa.me/51993893918">993 893 918</a></p>
       <p><span data-es="Correo" data-en="Email">Correo</span>: <a href="mailto:info@alequielectric.store">info@alequielectric.store</a></p>
-      <p><a href="#cotizacion" style="color:#ff8c1a;font-weight:700" data-es="📝 Solicitar cotización" data-en="📝 Request a quote">📝 Solicitar cotización</a></p>
+      <p><a href="#cotizacion" style="color:#b8860b;font-weight:700" data-es="📝 Solicitar cotización" data-en="📝 Request a quote">📝 Solicitar cotización</a></p>
       <p data-es="Atención en tienda — Las Malvinas, Lima" data-en="In-store service — Las Malvinas, Lima">Atención en tienda — Las Malvinas, Lima</p>
     </div>
     <div>
@@ -5428,9 +5428,9 @@ function slide(btn, dir){
 }
 </script>
 
-<button id="agenteBtn" onclick="document.getElementById('agentePanel').style.display='flex'" style="position:fixed;left:14px;bottom:16px;z-index:9998;background:#0b2a4a;color:#fff;border:2px solid #f97316;border-radius:999px;padding:11px 18px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer">🤖 Agente</button>
+<button id="agenteBtn" onclick="document.getElementById('agentePanel').style.display='flex'" style="position:fixed;left:14px;bottom:16px;z-index:9998;background:#262019;color:#fff;border:2px solid #9a7209;border-radius:999px;padding:11px 18px;font-weight:800;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer">🤖 Agente</button>
 <div id="agentePanel" style="display:none;position:fixed;left:10px;right:10px;bottom:70px;z-index:9999;max-width:420px;background:#fff;border-radius:16px;box-shadow:0 10px 34px rgba(0,0,0,.4);flex-direction:column;overflow:hidden;font-family:inherit">
-<div style="background:#0b2a4a;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><b>🤖 Agente Alequi</b><span><button onclick="agenteLang('es')" style="background:#f97316;color:#fff;border:0;border-radius:6px;padding:3px 8px;font-weight:700;cursor:pointer">ES</button> <button onclick="agenteLang('en')" style="background:#fff;color:#0b2a4a;border:0;border-radius:6px;padding:3px 8px;font-weight:700;cursor:pointer">EN</button> <button onclick="document.getElementById('agentePanel').style.display='none'" style="background:transparent;color:#fff;border:0;font-size:18px;cursor:pointer">✕</button></span></div>
+<div style="background:#262019;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><b>🤖 Agente Alequi</b><span><button onclick="agenteLang('es')" style="background:#9a7209;color:#fff;border:0;border-radius:6px;padding:3px 8px;font-weight:700;cursor:pointer">ES</button> <button onclick="agenteLang('en')" style="background:#fff;color:#262019;border:0;border-radius:6px;padding:3px 8px;font-weight:700;cursor:pointer">EN</button> <button onclick="document.getElementById('agentePanel').style.display='none'" style="background:transparent;color:#fff;border:0;font-size:18px;cursor:pointer">✕</button></span></div>
 <div id="agenteBody" style="padding:12px 14px;font-size:14.5px;color:#1f2937;max-height:46vh;overflow:auto"></div>
 <div style="padding:10px 12px;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #e5e7eb">
 <button class="agChip" onclick="agenteAsk('precios')" style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13.5px"></button>
@@ -5462,7 +5462,7 @@ agenteLang('es');
 <div id="menuShade" onclick="document.getElementById('sideMenu').classList.remove('open');this.classList.remove('open')"></div>
 <nav id="sideMenu">
 <button id="menuClose" onclick="document.getElementById('sideMenu').classList.remove('open');document.getElementById('menuShade').classList.remove('open')">✕</button>
-<div style="color:#f97316;font-weight:900;font-size:19px;margin:4px 0 12px">Alequi Electric</div>
+<div style="color:#9a7209;font-weight:900;font-size:19px;margin:4px 0 12px">Alequi Electric</div>
 <a class="live" href="https://live.alequielectric.store" data-es="🔴 EN VIVO — Transmisión en vivo" data-en="🔴 LIVE — Live stream">🔴 EN VIVO — Transmisión en vivo</a>
 <a href="https://www.tiktok.com/@alequi.electric" data-es="🎵 TikTok — @alequi.electric" data-en="🎵 TikTok — @alequi.electric">🎵 TikTok — @alequi.electric</a>
 <a href="catalogo-schneider.html" data-es="⚡ Catálogo Schneider" data-en="⚡ Schneider Catalogue">⚡ Catálogo Schneider</a>
@@ -5480,13 +5480,13 @@ agenteLang('es');
 <a href="https://wa.me/51993893918" data-es="💬 WhatsApp 993 893 918" data-en="💬 WhatsApp +51 993 893 918">💬 WhatsApp 993 893 918</a>
 </nav>
 
-<button id="cartBtn" onclick="openCart()" style="position:fixed;right:14px;bottom:96px;z-index:9998;background:#f97316;color:#fff;border:0;border-radius:999px;width:56px;height:56px;font-size:25px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer">🛒<span id="cartCount" style="position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;font-size:12px;font-weight:800;border-radius:999px;min-width:20px;height:20px;line-height:20px;display:none">0</span></button>
+<button id="cartBtn" onclick="openCart()" style="position:fixed;right:14px;bottom:96px;z-index:9998;background:#9a7209;color:#fff;border:0;border-radius:999px;width:56px;height:56px;font-size:25px;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer">🛒<span id="cartCount" style="position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;font-size:12px;font-weight:800;border-radius:999px;min-width:20px;height:20px;line-height:20px;display:none">0</span></button>
 <div id="cartPanel" style="display:none;position:fixed;top:0;right:0;width:360px;max-width:92vw;height:100%;background:#fff;z-index:10005;box-shadow:-6px 0 22px rgba(0,0,0,.35);flex-direction:column;font-family:inherit">
-<div style="background:#0b2a4a;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><b data-es="🛒 Tu pedido" data-en="🛒 Your order">🛒 Tu pedido</b><button onclick="closeCart()" style="background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer">✕</button></div>
+<div style="background:#262019;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center"><b data-es="🛒 Tu pedido" data-en="🛒 Your order">🛒 Tu pedido</b><button onclick="closeCart()" style="background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer">✕</button></div>
 <div id="cartItems" style="flex:1;overflow:auto;padding:12px 14px"></div>
 <div style="padding:12px 14px;border-top:1px solid #e5e7eb">
 <div style="display:flex;gap:8px;margin-bottom:10px">
-<button id="mDel" onclick="setMethod('delivery')" style="flex:1;padding:10px;border-radius:10px;border:2px solid #f97316;background:#fff7ed;font-weight:700;cursor:pointer" data-es="🚚 Delivery (2 a 3 días)" data-en="🚚 Delivery (2 to 3 days)">🚚 Delivery (2 a 3 días)</button>
+<button id="mDel" onclick="setMethod('delivery')" style="flex:1;padding:10px;border-radius:10px;border:2px solid #9a7209;background:#fff7ed;font-weight:700;cursor:pointer" data-es="🚚 Delivery (2 a 3 días)" data-en="🚚 Delivery (2 to 3 days)">🚚 Delivery (2 a 3 días)</button>
 <button id="mPick" onclick="setMethod('pickup')" style="flex:1;padding:10px;border-radius:10px;border:2px solid #e5e7eb;background:#fff;font-weight:700;cursor:pointer" data-es="🏪 Recojo en tienda" data-en="🏪 Store pickup">🏪 Recojo en tienda</button>
 </div>
 <input id="cartName" data-es-ph="Tu nombre" placeholder="Tu nombre" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px;margin-bottom:8px;box-sizing:border-box">
@@ -5517,9 +5517,9 @@ function chQty(name, d){ if (!cart[name]) return; cart[name].qty += d; if (cart[
 function rmItem(name){ delete cart[name]; cartSave(); renderCart(); }
 function clearCart(){ cart = {}; cartSave(); renderCart(); }
 function setMethod(m){ cartMethod = m;
-  document.getElementById('mDel').style.borderColor = m==='delivery' ? '#f97316' : '#e5e7eb';
+  document.getElementById('mDel').style.borderColor = m==='delivery' ? '#9a7209' : '#e5e7eb';
   document.getElementById('mDel').style.background = m==='delivery' ? '#fff7ed' : '#fff';
-  document.getElementById('mPick').style.borderColor = m==='pickup' ? '#f97316' : '#e5e7eb';
+  document.getElementById('mPick').style.borderColor = m==='pickup' ? '#9a7209' : '#e5e7eb';
   document.getElementById('mPick').style.background = m==='pickup' ? '#fff7ed' : '#fff';
   document.getElementById('cartAddr').style.display = m==='delivery' ? 'block' : 'none';
 }
@@ -5568,7 +5568,7 @@ document.querySelectorAll('.card').forEach(function(card){
   var b = document.createElement('button');
   b.setAttribute('data-es', '🛒 Añadir al carrito'); b.setAttribute('data-en', '🛒 Add to cart');
   b.textContent = '🛒 Añadir al carrito';
-  b.style.cssText = 'display:block;width:100%;margin-top:8px;background:#f97316;color:#fff;font-weight:700;padding:11px;border:0;border-radius:10px;cursor:pointer;font-size:15px';
+  b.style.cssText = 'display:block;width:100%;margin-top:8px;background:#9a7209;color:#fff;font-weight:700;padding:11px;border:0;border-radius:10px;cursor:pointer;font-size:15px';
   b.onclick = function(){ addToCart(this); };
   wa.parentNode.appendChild(b);
 });
